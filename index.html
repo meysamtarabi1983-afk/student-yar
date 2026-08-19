@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta
+        name="description"
+        content="یار دانش‌آموز؛ برنامه‌ای ساده برای مدیریت درس‌ها، تکالیف، برنامه هفتگی و مطالعه."
+    >
+
+    <meta
+        name="theme-color"
+        content="#8E7CC3"
+    >
+
+    <meta
+        name="mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-status-bar-style"
+        content="default"
+    >
+
+    <meta
+        name="apple-mobile-web-app-title"
+        content="یار من"
+    >
+
+    <title>یار دانش‌آموز</title>
+    <link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/responsive.css">
+<link rel="manifest" href="./manifest.json">
+
+    <!--
+        فایل‌های CSS در مراحل بعدی به اینجا متصل خواهند شد:
+        css/style.css
+        css/responsive.css
+
+        فعلاً این فایل‌ها را ایجاد نکن.
+    -->
+
+</head>
+<link rel="manifest" href="./manifest.json">
+<script src="./js/database.js"></script>
+<script src="./js/app.js"></script>
+<script src="./js/tasks.js"></script>
+<script src="./js/subjects.js"></script>
+<script src="./js/schedule.js"></script>
+<script src="./js/study.js"></script>
+<script src="./js/reports.js"></script>
+
+<script>
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./service-worker.js")
+                .then(() => {
+                    console.log("Service Worker registered successfully.");
+                })
+                .catch(error => {
+                    console.error("Service Worker registration failed:", error);
+                });
+        });
+    }
+</script>
+<body>
+
+    <!--
+        ============================================================
+        ناحیه اصلی برنامه
+        ============================================================
+    -->
+
+    <div id="app">
+
+        <!-- ========================================================
+             Header
+             ======================================================== -->
+
+        <header class="app-header">
+
+            <div class="header-content">
+
+                <div class="header-text">
+
+                    <p class="header-greeting">
+                        سلام 👋
+                    </p>
+
+                    <h1 id="user-name">
+                        دانش‌آموز عزیز
+                    </h1>
+
+                    <p id="current-date">
+                        در حال دریافت تاریخ...
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="icon-button"
+                    id="header-profile-button"
+                    aria-label="باز کردن پروفایل"
+                    title="پروفایل"
+                >
+                    <!-- آیکون پروفایل -->
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="24"
+                        height="24"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <circle
+                            cx="12"
+                            cy="8"
+                            r="3.2"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                        />
+
+                        <path
+                            d="M5.5 19c.7-3.2 3-5 6.5-5s5.8 1.8 6.5 5"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                        />
+                    </svg>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ========================================================
+             Main Content
+             ======================================================== -->
+
+        <main id="main-content">
+
+            <!-- ====================================================
+                 صفحه خانه
+                 ==================================================== -->
+
+            <section
+                id="page-home"
+                class="page active-page"
+                aria-labelledby="home-page-title"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+                        <p class="section-label">
+                            امروز
+                        </p>
+
+                        <h2 id="home-page-title">
+                            برنامه امروز
+                        </h2>
+                    </div>
+
+                </div>
+
+
+                <!-- خلاصه وضعیت -->
+
+                <section
+                    class="dashboard-grid"
+                    aria-label="خلاصه وضعیت"
+                >
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon" aria-hidden="true">
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="22"
+                                height="22"
+                            >
+                                <path
+                                    d="M6 4h12v16H6z"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linejoin="round"
+                                />
+
+                                <path
+                                    d="M9 8h6M9 12h6M9 16h4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                />
+                            </svg>
+                        </div>
+
+                        <div>
+                            <span class="stat-title">
+                                کارهای باقی‌مانده
+                            </span>
+
+                            <strong id="home-pending-tasks">
+                                ۰
+                            </strong>
+                        </div>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon" aria-hidden="true">
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="22"
+                                height="22"
+                            >
+                                <circle
+                                    cx="12"
+                                    cy="12"
+                                    r="8"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                />
+
+                                <path
+                                    d="M12 7v5l3 2"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </div>
+
+                        <div>
+                            <span class="stat-title">
+                                مطالعه امروز
+                            </span>
+
+                            <strong id="home-study-time">
+                                ۰ دقیقه
+                            </strong>
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ==================================================
+                     اقدام‌های سریع
+                     ================================================== -->
+
+                <section
+                    class="content-section"
+                    aria-labelledby="quick-actions-title"
+                >
+
+                    <div class="section-heading">
+
+                        <h3 id="quick-actions-title">
+                            دسترسی سریع
+                        </h3>
+
+                    </div>
+
+
+                    <div class="quick-actions">
+
+                        <button
+                            type="button"
+                            class="quick-action-button"
+                            id="quick-add-task"
+                        >
+
+                            <span
+                                class="quick-action-icon"
+                                aria-hidden="true"
+                            >
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    width="24"
+                                    height="24"
+                                >
+                                    <path
+                                        d="M12 5v14M5 12h14"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                    />
+                                </svg>
+                            </span>
+
+                            <span>
+                                افزودن کار
+                            </span>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="quick-action-button"
+                            id="quick-start-study"
+                        >
+
+                            <span
+                                class="quick-action-icon"
+                                aria-hidden="true"
+                            >
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    width="24"
+                                    height="24"
+                                >
+                                    <path
+                                        d="M8 5.5v13l10-6.5z"
+                                        fill="currentColor"
+                                    />
+                                </svg>
+                            </span>
+
+                            <span>
+                                شروع مطالعه
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================================
+                     کلاس بعدی
+                     ================================================== -->
+
+                <section
+                    class="content-section"
+                    aria-labelledby="next-class-title"
+                >
+
+                    <div class="section-heading">
+
+                        <h3 id="next-class-title">
+                            کلاس بعدی
+                        </h3>
+
+                        <button
+                            type="button"
+                            class="text-button"
+                            id="view-schedule-button"
+                        >
+                            مشاهده برنامه
+                        </button>
+
+                    </div>
+
+
+                    <article
+                        class="empty-card"
+                        id="next-class-card"
+                    >
+
+                        <div
+                            class="empty-icon"
+                            aria-hidden="true"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="30"
+                                height="30"
+                            >
+                                <rect
+                                    x="4"
+                                    y="5"
+                                    width="16"
+                                    height="15"
+                                    rx="2"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                />
+
+                                <path
+                                    d="M8 3v4M16 3v4M4 9h16"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"
+                                />
+                            </svg>
+                        </div>
+
+                        <h4>
+                            هنوز کلاسی برای امروز ثبت نشده است
+                        </h4>
+
+                        <p>
+                            می‌توانی برنامه هفتگی خود را از بخش برنامه اضافه کنی.
+                        </p>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ==================================================
+                     نزدیک‌ترین امتحان
+                     ================================================== -->
+
+                <section
+                    class="content-section"
+                    aria-labelledby="next-exam-title"
+                >
+
+                    <div class="section-heading">
+
+                        <h3 id="next-exam-title">
+                            نزدیک‌ترین امتحان
+                        </h3>
+
+                        <button
+                            type="button"
+                            class="text-button"
+                            id="view-exams-button"
+                        >
+                            مشاهده امتحانات
+                        </button>
+
+                    </div>
+
+
+                    <article
+                        class="empty-card"
+                        id="next-exam-card"
+                    >
+
+                        <div
+                            class="empty-icon"
+                            aria-hidden="true"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="30"
+                                height="30"
+                            >
+                                <path
+                                    d="M6 4h12v16H6z"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linejoin="round"
+                                />
+
+                                <path
+                                    d="M9 8h6M9 12h5M9 16h3"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"
+                                />
+                            </svg>
+                        </div>
+
+                        <h4>
+                            هنوز امتحانی ثبت نشده است
+                        </h4>
+
+                        <p>
+                            امتحان‌های آینده در این قسمت نمایش داده می‌شوند.
+                        </p>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ==================================================
+                     پیشرفت مطالعه
+                     ================================================== -->
+
+                <section
+                    class="content-section"
+                    aria-labelledby="study-progress-title"
+                >
+
+                    <div class="section-heading">
+
+                        <h3 id="study-progress-title">
+                            پیشرفت مطالعه امروز
+                        </h3>
+
+                        <strong id="study-progress-percent">
+                            ۰٪
+                        </strong>
+
+                    </div>
+
+
+                    <div
+                        class="progress-card"
+                        aria-label="پیشرفت مطالعه امروز"
+                    >
+
+                        <div
+                            class="progress-track"
+                            role="progressbar"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow="0"
+                            id="study-progress-bar"
+                        >
+                            <div
+                                class="progress-fill"
+                                id="study-progress-fill"
+                            ></div>
+                        </div>
+
+                        <p id="study-progress-text">
+                            هدف مطالعه امروز هنوز شروع نشده است.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- ====================================================
+                 صفحه درس‌ها
+                 ==================================================== -->
+
+            <section
+                id="page-subjects"
+                class="page"
+                aria-labelledby="subjects-page-title"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <p class="section-label">
+                            مدیریت آموزشی
+                        </p>
+
+                        <h2 id="subjects-page-title">
+                            درس‌ها
+                        </h2>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="primary-button"
+                        id="add-subject-button"
+                    >
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M12 5v14M5 12h14"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                            />
+                        </svg>
+
+                        <span>
+                            افزودن درس
+                        </span>
+
+                    </button>
+
+                </div>
+
+
+                <div class="search-box">
+
+                    <label for="subject-search">
+                        جست‌وجوی درس
+                    </label>
+
+                    <div class="search-input-wrapper">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            aria-hidden="true"
+                        >
+                            <circle
+                                cx="11"
+                                cy="11"
+                                r="6.5"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                            />
+
+                            <path
+                                d="m16 16 4 4"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                            />
+                        </svg>
+
+                        <input
+                            type="search"
+                            id="subject-search"
+                            placeholder="نام درس را جست‌وجو کنید"
+                            autocomplete="off"
+                        />
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="subjects-list"
+                    class="cards-list"
+                    aria-live="polite"
+                >
+
+                    <article class="empty-state">
+
+                        <div
+                            class="empty-state-icon"
+                            aria-hidden="true"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="36"
+                                height="36"
+                            >
+                                <path
+                                    d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v17H7.5A2.5 2.5 0 0 0 5 22z"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                    stroke-linejoin="round"
+                                />
+
+                                <path
+                                    d="M5 5.5V19a3 3 0 0 1 3 3"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                />
+                            </svg>
+                        </div>
+
+                        <h3>
+                            هنوز درسی اضافه نکرده‌اید
+                        </h3>
+
+                        <p>
+                            اولین درس خود را اضافه کنید تا برنامه‌ریزی را شروع کنیم.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ====================================================
+                 صفحه کارها
+                 ==================================================== -->
+
+            <section
+                id="page-tasks"
+                class="page"
+                aria-labelledby="tasks-page-title"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <p class="section-label">
+                            کارهای درسی
+                        </p>
+
+                        <h2 id="tasks-page-title">
+                            کارها
+                        </h2>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="primary-button"
+                        id="add-task-button"
+                    >
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M12 5v14M5 12h14"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                            />
+                        </svg>
+
+                        <span>
+                            افزودن کار
+                        </span>
+
+                    </button>
+
+                </div>
+
+
+                <div class="search-box">
+
+                    <label for="task-search">
+                        جست‌وجوی کار
+                    </label>
+
+                    <div class="search-input-wrapper">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            aria-hidden="true"
+                        >
+                            <circle
+                                cx="11"
+                                cy="11"
+                                r="6.5"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                            />
+
+                            <path
+                                d="m16 16 4 4"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                            />
+                        </svg>
+
+                        <input
+                            type="search"
+                            id="task-search"
+                            placeholder="عنوان کار را جست‌وجو کنید"
+                            autocomplete="off"
+                        />
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="filter-row"
+                    aria-label="فیلتر کارها"
+                >
+
+                    <button
+                        type="button"
+                        class="filter-button active-filter"
+                        data-task-filter="all"
+                    >
+                        همه
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-task-filter="today"
+                    >
+                        امروز
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-task-filter="pending"
+                    >
+                        انجام‌نشده
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-task-filter="completed"
+                    >
+                        انجام‌شده
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-task-filter="high"
+                    >
+                        مهم
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="tasks-list"
+                    class="cards-list"
+                    aria-live="polite"
+                >
+
+                    <article class="empty-state">
+
+                        <div
+                            class="empty-state-icon"
+                            aria-hidden="true"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="36"
+                                height="36"
+                            >
+                                <path
+                                    d="M7 4h10a2 2 0 0 1 2 2v14H5V6a2 2 0 0 1 2-2z"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                />
+
+                                <path
+                                    d="m8 11 2 2 5-5"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </div>
+
+                        <h3>
+                            هنوز کاری ثبت نشده است
+                        </h3>
+
+                        <p>
+                            تکالیف و کارهای درسی خود را اینجا مدیریت کنید.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ====================================================
+                 صفحه برنامه
+                 ==================================================== -->
+
+            <section
+                id="page-schedule"
+                class="page"
+                aria-labelledby="schedule-page-title"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <p class="section-label">
+                            برنامه‌ریزی
+                        </p>
+
+                        <h2 id="schedule-page-title">
+                            برنامه
+                        </h2>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="primary-button"
+                        id="add-class-button"
+                    >
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M12 5v14M5 12h14"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                            />
+                        </svg>
+
+                        <span>
+                            افزودن کلاس
+                        </span>
+
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="schedule-tabs"
+                    role="tablist"
+                    aria-label="نوع برنامه"
+                >
+
+                    <button
+                        type="button"
+                        class="schedule-tab active-tab"
+                        role="tab"
+                        aria-selected="true"
+                        data-schedule-view="week"
+                    >
+                        برنامه هفتگی
+                    </button>
+
+                    <button
+                        type="button"
+                        class="schedule-tab"
+                        role="tab"
+                        aria-selected="false"
+                        data-schedule-view="exams"
+                    >
+                        امتحانات
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="schedule-content"
+                    class="schedule-content"
+                    aria-live="polite"
+                >
+
+                    <article class="empty-state">
+
+                        <div
+                            class="empty-state-icon"
+                            aria-hidden="true"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="36"
+                                height="36"
+                            >
+                                <rect
+                                    x="4"
+                                    y="5"
+                                    width="16"
+                                    height="15"
+                                    rx="2"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                />
+
+                                <path
+                                    d="M8 3v4M16 3v4M4 9h16"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                    stroke-linecap="round"
+                                />
+                            </svg>
+                        </div>
+
+                        <h3>
+                            برنامه‌ای ثبت نشده است
+                        </h3>
+
+                        <p>
+                            کلاس‌ها و امتحانات خود را اضافه کنید.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ====================================================
+                 صفحه من
+                 ==================================================== -->
+
+            <section
+                id="page-profile"
+                class="page"
+                aria-labelledby="profile-page-title"
+                hidden
+            >
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <p class="section-label">
+                            تنظیمات
+                        </p>
+
+                        <h2 id="profile-page-title">
+                            من
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <!-- اطلاعات کاربر -->
+
+                <section
+                    class="settings-section"
+                    aria-labelledby="profile-info-title"
+                >
+
+                    <h3 id="profile-info-title">
+                        اطلاعات دانش‌آموز
+                    </h3>
+
+
+                    <button
+                        type="button"
+                        class="settings-item"
+                        id="edit-profile-button"
+                    >
+
+                        <span class="settings-item-icon" aria-hidden="true">
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="22"
+                                height="22"
+                            >
+                                <circle
+                                    cx="12"
+                                    cy="8"
+                                    r="3"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                />
+
+                                <path
+                                    d="M5.5 20c.8-3.5 3-5.5 6.5-5.5s5.7 2 6.5 5.5"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                />
+                            </svg>
+
+                        </span>
+
+                        <span class="settings-item-content">
+
+                            <strong>
+                                پروفایل
+                            </strong>
+
+                            <small id="profile-summary">
+                                اطلاعات شخصی
+                            </small>
+
+                        </span>
+
+                        <span
+                            class="settings-item-arrow"
+                            aria-hidden="true"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="20"
+                                height="20"
+                            >
+                                <path
+                                    d="m9 5 7 7-7 7"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </span>
+
+                    </button>
+
+                </section>
+
+
+                <!-- ظاهر -->
+
+                <section
+                    class="settings-section"
+                    aria-labelledby="appearance-title"
+                >
+
+                    <h3 id="appearance-title">
+                        ظاهر برنامه
+                    </h3>
+
+
+                    <div class="theme-selector">
+
+                        <span>
+                            حالت نمایش
+                        </span>
+
+                        <div
+                            class="theme-buttons"
+                            role="group"
+                            aria-label="انتخاب حالت نمایش"
+                        >
+
+                            <button
+                                type="button"
+                                class="theme-button active-theme"
+                                data-theme="system"
+                            >
+                                سیستم
+                            </button>
+
+                            <button
+                                type="button"
+                                class="theme-button"
+                                data-theme="light"
+                            >
+                                روشن
+                            </button>
+
+                            <button
+                                type="button"
+                                class="theme-button"
+                                data-theme="dark"
+                            >
+                                تاریک
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- مدیریت اطلاعات -->
+
+                <section
+                    class="settings-section"
+                    aria-labelledby="data-management-title"
+                >
+
+                    <h3 id="data-management-title">
+                        مدیریت اطلاعات
+                    </h3>
+
+
+                    <button
+                        type="button"
+                        class="settings-item"
+                        id="export-json-button"
+                    >
+
+                        <span class="settings-item-icon" aria-hidden="true">
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="22"
+                                height="22"
+                            >
+                                <path
+                                    d="M12 4v11M8 8l4-4 4 4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+
+                                <path
+                                    d="M5 13v6h14v-6"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </span>
+
+                        <span class="settings-item-content">
+                            <strong>
+                                پشتیبان‌گیری
+                            </strong>
+
+                            <small>
+                                ذخیره اطلاعات به صورت JSON
+                            </small>
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="settings-item"
+                        id="import-json-button"
+                    >
+
+                        <span class="settings-item-icon" aria-hidden="true">
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="22"
+                                height="22"
+                            >
+                                <path
+                                    d="M12 15V4M8 11l4 4 4-4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+
+                                <path
+                                    d="M5 14v5h14v-5"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </span>
+
+                        <span class="settings-item-content">
+                            <strong>
+                                بازیابی اطلاعات
+                            </strong>
+
+                            <small>
+                                دریافت اطلاعات از فایل JSON
+                            </small>
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="settings-item danger-item"
+                        id="reset-app-button"
+                    >
+
+                        <span class="settings-item-icon" aria-hidden="true">
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="22"
+                                height="22"
+                            >
+                                <path
+                                    d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+
+                                <path
+                                    d="M10 11v5M14 11v5"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                />
+                            </svg>
+                        </span>
+
+                        <span class="settings-item-content">
+                            <strong>
+                                بازنشانی برنامه
+                            </strong>
+
+                            <small>
+                                حذف اطلاعات برنامه پس از تأیید
+                            </small>
+                        </span>
+
+                    </button>
+
+                </section>
+
+
+                <!-- درباره -->
+
+                <section
+                    class="about-card"
+                    aria-labelledby="about-title"
+                >
+
+                    <h3 id="about-title">
+                        یار دانش‌آموز
+                    </h3>
+
+                    <p>
+                        ابزار ساده‌ای برای مدیریت درس‌ها، تکالیف،
+                        برنامه و مطالعه.
+                    </p>
+
+                    <small>
+                        نسخه پیش‌نمایش
+                    </small>
+
+                </section>
+
+            </section>
+
+        </main>
+
+
+        <!-- ========================================================
+             Bottom Navigation
+             ======================================================== -->
+
+        <nav
+            class="bottom-navigation"
+            aria-label="ناوبری اصلی"
+        >
+
+            <button
+                type="button"
+                class="nav-item active-nav"
+                data-page="home"
+                aria-label="خانه"
+                aria-current="page"
+            >
+
+                <svg
+                    viewBox="0 0 24 24"
+                    width="23"
+                    height="23"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="m4 10 8-6 8 6v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linejoin="round"
+                    />
+
+                    <path
+                        d="M9 20v-6h6v6"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                    />
+                </svg>
+
+                <span>
+                    خانه
+                </span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="nav-item"
+                data-page="subjects"
+                aria-label="درس‌ها"
+            >
+
+                <svg
+                    viewBox="0 0 24 24"
+                    width="23"
+                    height="23"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v17H7.5A2.5 2.5 0 0 0 5 22z"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linejoin="round"
+                    />
+
+                    <path
+                        d="M5 5.5V19a3 3 0 0 1 3 3"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                    />
+                </svg>
+
+                <span>
+                    درس‌ها
+                </span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="nav-item"
+                data-page="tasks"
+                aria-label="کارها"
+            >
+
+                <svg
+                    viewBox="0 0 24 24"
+                    width="23"
+                    height="23"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M7 4h10a2 2 0 0 1 2 2v14H5V6a2 2 0 0 1 2-2z"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linejoin="round"
+                    />
+
+                    <path
+                        d="m8 11 2 2 5-5"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+
+                <span>
+                    کارها
+                </span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="nav-item"
+                data-page="schedule"
+                aria-label="برنامه"
+            >
+
+                <svg
+                    viewBox="0 0 24 24"
+                    width="23"
+                    height="23"
+                    aria-hidden="true"
+                >
+                    <rect
+                        x="4"
+                        y="5"
+                        width="16"
+                        height="15"
+                        rx="2"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                    />
+
+                    <path
+                        d="M8 3v4M16 3v4M4 9h16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                    />
+                </svg>
+
+                <span>
+                    برنامه
+                </span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="nav-item"
+                data-page="profile"
+                aria-label="من"
+            >
+
+                <svg
+                    viewBox="0 0 24 24"
+                    width="23"
+                    height="23"
+                    aria-hidden="true"
+                >
+                    <circle
+                        cx="12"
+                        cy="8"
+                        r="3"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                    />
+
+                    <path
+                        d="M5.5 20c.8-3.5 3-5.5 6.5-5.5s5.7 2 6.5 5.5"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                    />
+                </svg>
+
+                <span>
+                    من
+                </span>
+
+            </button>
+
+        </nav>
+
+
+        <!-- ========================================================
+             پیام‌های سیستم
+             ======================================================== -->
+
+        <div
+            id="toast-container"
+            class="toast-container"
+            aria-live="polite"
+            aria-atomic="true"
+        ></div>
+
+
+        <!-- ========================================================
+             Modal Container
+             ======================================================== -->
+
+        <div
+            id="modal-container"
+            class="modal-container"
+            hidden
+            aria-hidden="true"
+        ></div>
+
+
+        <!-- ========================================================
+             فایل بازیابی JSON
+             ======================================================== -->
+
+        <input
+            type="file"
+            id="import-json-file"
+            accept=".json,application/json"
+            hidden
+        >
+
+    </div>
+
+
+    <!--
+        ============================================================
+        JavaScript
+        ============================================================
+
+        فایل‌های JavaScript در مراحل بعدی به اینجا متصل خواهند شد.
+
+        ترتیب اتصال بسیار مهم است:
+
+        1. database.js
+        2. app.js
+        3. tasks.js
+        4. subjects.js
+        5. schedule.js
+        6. study.js
+        7. reports.js
+
+        فعلاً این فایل‌ها را ایجاد نکن.
+    -->
+
+</body>
+</html>
+<script>
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./service-worker.js")
+                .then(() => {
+                    console.log("Service Worker registered successfully.");
+                })
+                .catch(error => {
+                    console.error("Service Worker registration failed:", error);
+                });
+        });
+    }
+</script>
