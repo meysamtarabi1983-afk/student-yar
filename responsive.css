@@ -1,0 +1,934 @@
+/* =========================================================
+   یار دانش‌آموز
+   فایل: css/responsive.css
+   نسخه: Stage A
+   ========================================================= */
+
+
+/* =========================================================
+   1. موبایل‌های خیلی کوچک
+   320px و کمتر
+   ========================================================= */
+
+@media (max-width: 320px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    #main-content {
+        padding-right: 11px;
+        padding-left: 11px;
+
+        padding-bottom:
+            calc(var(--bottom-nav-height) + 25px);
+    }
+
+    .header-content {
+        padding-right: 11px;
+        padding-left: 11px;
+    }
+
+    .header-text h1 {
+        font-size: 17px;
+    }
+
+    .header-greeting {
+        font-size: 11px;
+    }
+
+    #current-date {
+        font-size: 10px;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+    }
+
+    .page-heading h2 {
+        font-size: 21px;
+    }
+
+    .page-heading .primary-button {
+        min-width: 42px;
+
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    .page-heading .primary-button span {
+        display: none;
+    }
+
+    .dashboard-grid {
+        gap: 7px;
+    }
+
+    .stat-card {
+        padding: 10px;
+
+        gap: 7px;
+    }
+
+    .stat-icon {
+        width: 34px;
+        height: 34px;
+
+        flex-basis: 34px;
+    }
+
+    .stat-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .stat-title {
+        font-size: 10px;
+    }
+
+    .stat-card strong {
+        font-size: 15px;
+    }
+
+    .quick-actions {
+        gap: 7px;
+    }
+
+    .quick-action-button {
+        min-height: 68px;
+
+        padding: 8px;
+
+        gap: 5px;
+
+        font-size: 11px;
+    }
+
+    .quick-action-icon {
+        width: 32px;
+        height: 32px;
+
+        flex-basis: 32px;
+    }
+
+    .quick-action-icon svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .section-heading h3 {
+        font-size: 15px;
+    }
+
+    .text-button {
+        font-size: 11px;
+    }
+
+    .nav-item {
+        min-height: 51px;
+
+        font-size: 9px;
+    }
+
+    .nav-item svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .bottom-navigation {
+        min-height: 69px;
+    }
+
+    .primary-button {
+        min-height: 40px;
+
+        font-size: 11px;
+    }
+
+    .search-input-wrapper {
+        min-height: 43px;
+    }
+
+    .search-input-wrapper input {
+        font-size: 12px;
+    }
+
+    .filter-button {
+        min-height: 36px;
+
+        padding-right: 10px;
+        padding-left: 10px;
+
+        font-size: 11px;
+    }
+
+    .settings-item {
+        min-height: 62px;
+
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .settings-item-icon {
+        width: 36px;
+        height: 36px;
+
+        flex-basis: 36px;
+    }
+
+    .settings-item-content strong {
+        font-size: 12px;
+    }
+
+    .settings-item-content small {
+        font-size: 10px;
+    }
+
+    .theme-button {
+        min-height: 37px;
+
+        font-size: 10px;
+    }
+
+}
+
+
+/* =========================================================
+   2. موبایل 321 تا 359
+   ========================================================= */
+
+@media (min-width: 321px) and (max-width: 359px) {
+
+    #main-content {
+        padding-right: 13px;
+        padding-left: 13px;
+    }
+
+    .header-content {
+        padding-right: 13px;
+        padding-left: 13px;
+    }
+
+    .page-heading h2 {
+        font-size: 22px;
+    }
+
+}
+
+
+/* =========================================================
+   3. موبایل 360 تا 389
+   ========================================================= */
+
+@media (min-width: 360px) and (max-width: 389px) {
+
+    #main-content {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .header-content {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .page-heading h2 {
+        font-size: 23px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+}
+
+
+/* =========================================================
+   4. موبایل 390 تا 429
+   ========================================================= */
+
+@media (min-width: 390px) and (max-width: 429px) {
+
+    #main-content {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .header-content {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .dashboard-grid {
+        gap: 11px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+}
+
+
+/* =========================================================
+   5. موبایل 430 به بالا
+   ========================================================= */
+
+@media (min-width: 430px) and (max-width: 599px) {
+
+    #main-content {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .header-content {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .dashboard-grid {
+        gap: 12px;
+    }
+
+    .quick-actions {
+        gap: 12px;
+    }
+
+}
+
+
+/* =========================================================
+   6. تمام موبایل‌ها
+   ========================================================= */
+
+@media (max-width: 767px) {
+
+    /*
+       در موبایل، منوی اصلی پایین صفحه قرار دارد.
+    */
+
+    .page-heading .primary-button {
+        flex-shrink: 0;
+    }
+
+    /*
+       جلوگیری از بزرگ شدن بیش از حد کارت‌ها
+    */
+
+    .empty-state,
+    .empty-card,
+    .progress-card,
+    .about-card {
+        width: 100%;
+    }
+
+    /*
+       فرم‌ها در موبایل فضای کامل را می‌گیرند.
+    */
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions > * {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   7. تبلت کوچک
+   768px تا 899px
+   ========================================================= */
+
+@media (min-width: 768px) and (max-width: 899px) {
+
+    #main-content {
+        padding:
+            28px 28px
+            40px;
+    }
+
+    .header-content {
+        padding-right: 28px;
+        padding-left: 28px;
+    }
+
+    .page-heading {
+        margin-bottom: 24px;
+    }
+
+    .page-heading h2 {
+        font-size: 27px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .stat-card {
+        min-height: 88px;
+    }
+
+    .quick-actions {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        max-width: 600px;
+    }
+
+    /*
+       در تبلت، Bottom Navigation همچنان قابل استفاده است.
+    */
+
+    .bottom-navigation {
+        width: min(100%, 700px);
+
+        right: 50%;
+        left: auto;
+
+        transform: translateX(50%);
+
+        border:
+            1px solid var(--color-border);
+
+        border-bottom: 0;
+
+        border-radius:
+            18px 18px 0 0;
+    }
+
+}
+
+
+/* =========================================================
+   8. تبلت بزرگ
+   900px تا 1023px
+   ========================================================= */
+
+@media (min-width: 900px) and (max-width: 1023px) {
+
+    #main-content {
+        padding:
+            30px 32px
+            40px;
+    }
+
+    .header-content {
+        padding-right: 32px;
+        padding-left: 32px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+
+        gap: 14px;
+    }
+
+    .stat-card {
+        min-height: 92px;
+    }
+
+    .stat-title {
+        font-size: 12px;
+    }
+
+    .stat-card strong {
+        font-size: 19px;
+    }
+
+    .quick-actions {
+        max-width: 620px;
+    }
+
+}
+
+
+/* =========================================================
+   9. لپ‌تاپ
+   1024px تا 1279px
+   ========================================================= */
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+
+    /*
+       در لپ‌تاپ و دسکتاپ، منوی پایین تبدیل به
+       Sidebar می‌شود.
+    */
+
+    body {
+        padding-right: 0;
+    }
+
+    #main-content {
+        max-width: 1100px;
+
+        padding:
+            34px 40px
+            50px;
+    }
+
+    .header-content {
+        max-width: 1100px;
+
+        padding-right: 40px;
+        padding-left: 40px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+
+        gap: 15px;
+    }
+
+    .stat-card {
+        min-height: 94px;
+    }
+
+    .quick-actions {
+        max-width: 650px;
+    }
+
+    .bottom-navigation {
+        width: 240px;
+
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: auto;
+
+        min-height: 100vh;
+
+        padding:
+            110px
+            14px
+            20px;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 8px;
+
+        border-top: 0;
+        border-left: 1px solid var(--color-border);
+
+        transform: none;
+
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+    }
+
+    .nav-item {
+        width: 100%;
+        min-height: 52px;
+
+        padding:
+            8px
+            14px;
+
+        flex-direction: row;
+
+        justify-content: flex-start;
+
+        gap: 12px;
+
+        border-radius: 13px;
+
+        font-size: 13px;
+    }
+
+    .nav-item svg {
+        width: 22px;
+        height: 22px;
+    }
+
+}
+
+
+/* =========================================================
+   10. دسکتاپ متوسط
+   1280px تا 1439px
+   ========================================================= */
+
+@media (min-width: 1280px) and (max-width: 1439px) {
+
+    #main-content {
+        max-width: 1120px;
+
+        margin-right: 240px;
+
+        padding:
+            38px 42px
+            50px;
+    }
+
+    .header-content {
+        max-width: 1120px;
+
+        margin-right: 240px;
+
+        padding-right: 42px;
+        padding-left: 42px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+
+        gap: 16px;
+    }
+
+    .stat-card {
+        min-height: 96px;
+    }
+
+    .bottom-navigation {
+        width: 240px;
+
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: auto;
+
+        min-height: 100vh;
+
+        padding:
+            110px
+            14px
+            20px;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 8px;
+
+        border-top: 0;
+        border-left: 1px solid var(--color-border);
+
+        transform: none;
+    }
+
+    .nav-item {
+        width: 100%;
+        min-height: 52px;
+
+        padding:
+            8px
+            14px;
+
+        flex-direction: row;
+
+        justify-content: flex-start;
+
+        gap: 12px;
+
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================================================
+   11. دسکتاپ بزرگ
+   1440px به بالا
+   ========================================================= */
+
+@media (min-width: 1440px) {
+
+    #main-content {
+        max-width: 1180px;
+
+        margin-right: 260px;
+
+        padding:
+            42px 48px
+            60px;
+    }
+
+    .header-content {
+        max-width: 1180px;
+
+        margin-right: 260px;
+
+        padding-right: 48px;
+        padding-left: 48px;
+    }
+
+    .page-heading {
+        margin-bottom: 28px;
+    }
+
+    .page-heading h2 {
+        font-size: 29px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+
+        gap: 18px;
+    }
+
+    .stat-card {
+        min-height: 100px;
+
+        padding: 17px;
+    }
+
+    .stat-icon {
+        width: 46px;
+        height: 46px;
+
+        flex-basis: 46px;
+    }
+
+    .stat-card strong {
+        font-size: 20px;
+    }
+
+    .quick-actions {
+        grid-template-columns:
+            repeat(2, minmax(0, 280px));
+
+        gap: 14px;
+    }
+
+    .bottom-navigation {
+        width: 260px;
+
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: auto;
+
+        min-height: 100vh;
+
+        padding:
+            120px
+            16px
+            24px;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 9px;
+
+        border-top: 0;
+        border-left: 1px solid var(--color-border);
+
+        transform: none;
+    }
+
+    .nav-item {
+        width: 100%;
+        min-height: 54px;
+
+        padding:
+            9px
+            16px;
+
+        flex-direction: row;
+
+        justify-content: flex-start;
+
+        gap: 13px;
+
+        font-size: 13px;
+    }
+
+    .nav-item svg {
+        width: 23px;
+        height: 23px;
+    }
+
+}
+
+
+/* =========================================================
+   12. صفحه‌های خیلی عریض
+   ========================================================= */
+
+@media (min-width: 1800px) {
+
+    #main-content {
+        max-width: 1250px;
+
+        margin-right: 280px;
+    }
+
+    .header-content {
+        max-width: 1250px;
+
+        margin-right: 280px;
+    }
+
+}
+
+
+/* =========================================================
+   13. حالت landscape در موبایل
+   ========================================================= */
+
+@media (max-width: 767px) and (orientation: landscape) {
+
+    .app-header {
+        position: relative;
+    }
+
+    .header-content {
+        min-height: 64px;
+    }
+
+    #main-content {
+        padding-bottom:
+            calc(var(--bottom-nav-height) + 20px);
+    }
+
+    .bottom-navigation {
+        min-height: 64px;
+    }
+
+    .nav-item {
+        min-height: 48px;
+    }
+
+}
+
+
+/* =========================================================
+   14. دستگاه‌هایی با ارتفاع خیلی کم
+   ========================================================= */
+
+@media (max-height: 600px) and (max-width: 767px) {
+
+    .app-header {
+        position: relative;
+    }
+
+    .header-content {
+        min-height: 62px;
+
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .bottom-navigation {
+        min-height: 64px;
+    }
+
+    .nav-item {
+        min-height: 48px;
+    }
+
+    #main-content {
+        padding-top: 14px;
+    }
+
+}
+
+
+/* =========================================================
+   15. نمایشگرهای لمسی
+   ========================================================= */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .primary-button,
+    .secondary-button,
+    .icon-button,
+    .quick-action-button,
+    .filter-button,
+    .nav-item,
+    .settings-item,
+    .theme-button,
+    .schedule-tab {
+        min-height: 44px;
+    }
+
+}
+
+
+/* =========================================================
+   16. چاپ
+   ========================================================= */
+
+@media print {
+
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    .app-header,
+    .bottom-navigation,
+    .quick-actions,
+    .primary-button,
+    .text-button,
+    .filter-row,
+    .icon-button {
+        display: none !important;
+    }
+
+    #main-content {
+        max-width: none !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+    }
+
+    .page {
+        display: block !important;
+
+        animation: none !important;
+    }
+
+    .page[hidden] {
+        display: none !important;
+    }
+
+    .stat-card,
+    .empty-card,
+    .progress-card,
+    .empty-state,
+    .settings-item,
+    .about-card {
+        box-shadow: none !important;
+    }
+
+}
+
+
+/* =========================================================
+   17. جلوگیری نهایی از Overflow افقی
+   ========================================================= */
+
+@media all {
+
+    html,
+    body,
+    #app {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .page,
+    .content-section,
+    .cards-list,
+    .schedule-content,
+    .settings-section {
+        max-width: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   پایان responsive.css
+   ========================================================= */
